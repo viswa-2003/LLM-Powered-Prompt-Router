@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  prompt-router:
+    build: .
+    container_name: prompt-router-service
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-3.5-turbo}
+      - CLASSIFIER_MODEL=${CLASSIFIER_MODEL:-gpt-3.5-turbo}
+      - CONFIDENCE_THRESHOLD=${CONFIDENCE_THRESHOLD:-0.7}
+      - LOG_FILE=/app/logs/route_log.jsonl
+    volumes:
+      - ./logs:/app/logs
+      - ./route_log.jsonl:/app/route_log.jsonl
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    command: python -m app.main
